@@ -1,0 +1,52 @@
+/* Стеклянная тема для Telegram Web K.
+   Меняй обои в --glass-wallpaper. Если что-то не стало прозрачным,
+   открой элемент в DevTools и добавь его класс в список ниже. */
+
+:root, html, html.night {
+  --glass-wallpaper: linear-gradient(135deg, #4f46e5, #9333ea, #ec4899);
+  --glass-bg: rgba(255, 255, 255, 0.10);
+  --glass-bg-strong: rgba(255, 255, 255, 0.16);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-blur: blur(24px) saturate(160%);
+
+  /* переменные цветов tweb */
+  --surface-color: transparent !important;
+  --body-background-color: transparent !important;
+  --message-background-color: var(--glass-bg-strong) !important;
+  --message-out-background-color: rgba(59, 130, 246, 0.45) !important;
+  --primary-text-color: #fff !important;
+  --secondary-text-color: rgba(255, 255, 255, 0.70) !important;
+}
+
+html, body {
+  background: var(--glass-wallpaper) fixed !important;
+  color: #fff;
+}
+
+/* основные панели: список чатов, шапки, поле ввода, правая колонка */
+#column-left, #column-center, #column-right,
+.sidebar-left, .sidebar-right,
+.chat-input, .chat-background, .topbar,
+.sidebar-header, .chatlist-container, .tabs-tab {
+  background: var(--glass-bg) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-border) !important;
+}
+
+/* пузыри сообщений */
+.bubble .bubble-content {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+/* убираем стандартные обои чата, чтобы был виден фон */
+.chat-background, .chat-background-item { opacity: 0 !important; }
+
+/* поле ввода и меню */
+.input-message-container, .btn-menu, .popup-container .popup {
+  background: var(--glass-bg-strong) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
